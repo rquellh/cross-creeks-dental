@@ -93,8 +93,16 @@ All commands are run from the root of the project:
 ## Testing
 
 Playwright tests in `tests/e2e` open the built site in Google Chrome, at desktop and phone sizes. They never reach other
-sites, so the contact form sends nothing. [checks.yml](.github/workflows/checks.yml) runs the type check, build and
-browser tests on every pull request. See [the e2e-testing skill](.claude/skills/e2e-testing/SKILL.md) for how to write them.
+sites, so the contact form sends nothing. See [the e2e-testing skill](.claude/skills/e2e-testing/SKILL.md) for how to
+write them.
+
+Every pull request runs these checks, each in its own workflow:
+
+- **[Astro check](.github/workflows/astro-check.yml)**: the types
+- **[Playwright](.github/workflows/playwright.yml)**: the build and the browser tests
+- **[Semgrep](.github/workflows/semgrep.yml)**: security problems and leaked secrets. It does not read scripts inside `.astro` files
+
+Workflows name each GitHub action by its full commit, with the version in a comment; Semgrep fails a plain version tag.
 
 ## Deployment
 

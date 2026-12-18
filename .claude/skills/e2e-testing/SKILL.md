@@ -1,6 +1,6 @@
 ---
 name: e2e-testing
-description: Expert at writing, debugging, running, and fixing the Playwright E2E (browser) tests for the Cross Creeks Dental website. Use when the user asks about E2E or browser tests, Playwright, specs, page objects, data-testid attributes, testing the contact form, carousels or before/after sliders, debugging a browser test failure or a failed Checks run on a pull request, or running the E2E suite. Applies this project's browser testing standards with strict enforcement.
+description: Expert at writing, debugging, running, and fixing the Playwright E2E (browser) tests for the Cross Creeks Dental website. Use when the user asks about E2E or browser tests, Playwright, specs, page objects, data-testid attributes, testing the contact form, carousels or before/after sliders, debugging a browser test failure or a failed Playwright run on a pull request, or running the E2E suite. Applies this project's browser testing standards with strict enforcement.
 allowed-tools: Read, Edit, Write, Glob, Grep, Bash(npm run test:e2e*), Bash(npm run check*), Bash(npx playwright test*)
 ---
 
@@ -159,7 +159,7 @@ already installed: do not run `npx playwright install` on the owner's computer.
 Never build with `npm run build` for tests. It fetches the Google reviews first and overwrites `src/data/reviews.json`;
 `npx astro build` does not.
 
-`.github/workflows/checks.yml` runs the type check, build and tests on every pull request. When the tests fail there,
+`.github/workflows/playwright.yml` runs the build and tests on every pull request, and `astro-check.yml` the type check. When the tests fail there,
 download the `browser-test-report` artifact from the run and open its trace.
 
 When a new test passes, prove it can fail: break the site in a scratch copy, never in the project itself.
