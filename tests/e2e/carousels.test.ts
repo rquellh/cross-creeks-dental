@@ -37,7 +37,7 @@ test('review cards are all as tall as the longest review', async ({ sitePage }) 
 
   const heights = () =>
     homePage.reviews.cells.evaluateAll(
-      (cells) => new Set(cells.map((c) => (c as HTMLElement).offsetHeight)).size,
+      (cells: Array<HTMLElement>) => new Set(cells.map((cell) => cell.offsetHeight)).size,
     );
   await expect.poll(heights, 'different card heights').toBe(1);
 });

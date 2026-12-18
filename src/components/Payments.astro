@@ -9,19 +9,14 @@ import discover from "../assets/images/payments/discover.png";
 import carecredit from "../assets/images/payments/carecredit.png";
 
 const paymentMethods = [
-  { name: "Cash", icon: "DollarSign" },
-  { name: "Check", icon: "Banknote" },
+  { name: "Cash", icon: DollarSign },
+  { name: "Check", icon: Banknote },
   { name: "Visa", image: visa },
   { name: "Mastercard", image: mastercard },
   { name: "American Express", image: amex },
   { name: "Discover", image: discover },
   { name: "CareCredit", image: carecredit },
 ];
-
-const iconMap: Record<string, any> = {
-  DollarSign,
-  Banknote,
-};
 ---
 
 <section class="py-16">
@@ -39,7 +34,7 @@ const iconMap: Record<string, any> = {
     <div class="flex flex-wrap justify-center gap-6 max-w-6xl mx-auto">
       {
         paymentMethods.map((method) => {
-          const IconComponent = method.icon ? iconMap[method.icon] : null;
+          const IconComponent = method.icon;
 
           return (
             <div

@@ -1,5 +1,6 @@
 import { expect } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
+import { must } from '../../../src/utils/must.ts';
 
 export class ServicesPage {
   readonly page: Page;
@@ -18,7 +19,7 @@ export class ServicesPage {
   /** Drag from the middle of the slider to a share of its width, with a finger or the mouse, and let go. */
   async dragTo(share: number, { touch }: { touch: boolean }): Promise<void> {
     await this.slider.scrollIntoViewIfNeeded();
-    const box = (await this.slider.boundingBox())!;
+    const box = must(await this.slider.boundingBox());
     const y = box.y + box.height / 4;
     const from = { x: box.x + box.width / 2, y };
     const to = { x: box.x + box.width * share, y };
@@ -38,16 +39,12 @@ export class ServicesPage {
 
   /** The line is at this share of the width, and the "before" picture ends there. */
   async expectAt(share: number): Promise<void> {
-    const places = () =>
-      this.slider.evaluate((slider) => {
-        const before = slider.querySelector<HTMLElement>('[data-testid="slider-before"]')!;
-        const handle = slider.querySelector<HTMLElement>('[data-testid="slider-handle"]')!;
-        const hidden = /inset\(\S+ ([\d.]+)%/.exec(before.style.clipPath);
-        return {
-          line: Math.round(parseFloat(handle.style.left)),
-          hidden: Math.round(Number(hidden?.[1])),
-        };
-      });
+    const places = async () => {
+      const line = await this.handle.evaluate((handle) => handle.style.left);
+      const clip = await this.before.evaluate((before) => before.style.clipPath);
+      const hidden = /inset\(\S+ ([\d.]+)%/.exec(clip)?.[1];
+      return { line: Math.round(Number.parseFloat(line)), hidden: Math.round(Number(hidden)) };
+    };
     await expect
       .poll(places)
       .toEqual({ line: Math.round(share * 100), hidden: Math.round(100 - share * 100) });

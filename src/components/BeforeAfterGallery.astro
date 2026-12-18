@@ -1,7 +1,9 @@
 ---
+import type { ImageMetadata } from 'astro';
 import { getImage } from 'astro:assets';
 import BeforeAfterSlider from './BeforeAfterSlider.astro';
 import type { SliderImage } from '../types';
+import { must } from '../utils/must';
 import beforeAfterData from '../data/beforeAfter.json';
 
 // Import all before/after images
@@ -22,45 +24,38 @@ import fillingsAfter from '../assets/images/before-after/fillings-after.png';
 import onlaysBefore from '../assets/images/before-after/onlays-before.png';
 import onlaysAfter from '../assets/images/before-after/onlays-after.png';
 
-const imageMapRaw: Record<string, any> = {
-  '/src/assets/images/before-after/whitening-before.png': whiteningBefore,
-  '/src/assets/images/before-after/whitening-after.png': whiteningAfter,
-  '/src/assets/images/before-after/crowns-before.png': crownsBefore,
-  '/src/assets/images/before-after/crowns-after.png': crownsAfter,
-  '/src/assets/images/before-after/cosmetic-bonding-before.png': bondingBefore,
-  '/src/assets/images/before-after/cosmetic-bonding-after.png': bondingAfter,
-  '/src/assets/images/before-after/broken-tooth-before.png': brokenBefore,
-  '/src/assets/images/before-after/broken-tooth-after.png': brokenAfter,
-  '/src/assets/images/before-after/bridge-before.png': bridgeBefore,
-  '/src/assets/images/before-after/bridge-after.png': bridgeAfter,
-  '/src/assets/images/before-after/dentures-before.png': denturesBefore,
-  '/src/assets/images/before-after/dentures-after.png': denturesAfter,
-  '/src/assets/images/before-after/fillings-before.png': fillingsBefore,
-  '/src/assets/images/before-after/fillings-after.png': fillingsAfter,
-  '/src/assets/images/before-after/onlays-before.png': onlaysBefore,
-  '/src/assets/images/before-after/onlays-after.png': onlaysAfter,
-};
+const imageMapRaw = new Map<string, ImageMetadata>([
+  ['/src/assets/images/before-after/whitening-before.png', whiteningBefore],
+  ['/src/assets/images/before-after/whitening-after.png', whiteningAfter],
+  ['/src/assets/images/before-after/crowns-before.png', crownsBefore],
+  ['/src/assets/images/before-after/crowns-after.png', crownsAfter],
+  ['/src/assets/images/before-after/cosmetic-bonding-before.png', bondingBefore],
+  ['/src/assets/images/before-after/cosmetic-bonding-after.png', bondingAfter],
+  ['/src/assets/images/before-after/broken-tooth-before.png', brokenBefore],
+  ['/src/assets/images/before-after/broken-tooth-after.png', brokenAfter],
+  ['/src/assets/images/before-after/bridge-before.png', bridgeBefore],
+  ['/src/assets/images/before-after/bridge-after.png', bridgeAfter],
+  ['/src/assets/images/before-after/dentures-before.png', denturesBefore],
+  ['/src/assets/images/before-after/dentures-after.png', denturesAfter],
+  ['/src/assets/images/before-after/fillings-before.png', fillingsBefore],
+  ['/src/assets/images/before-after/fillings-after.png', fillingsAfter],
+  ['/src/assets/images/before-after/onlays-before.png', onlaysBefore],
+  ['/src/assets/images/before-after/onlays-after.png', onlaysAfter],
+]);
 
 // Keep the optimized URL together with its width/height so the slider can put
 // them on the <img> as an aspect-ratio hint for the lazy-loaded images.
-const imageMap: Record<string, SliderImage> = Object.fromEntries(
+const imageMap = new Map<string, SliderImage>(
   await Promise.all(
-    Object.entries(imageMapRaw).map(async ([key, img]) => {
+    [...imageMapRaw].map(async ([key, img]) => {
       const { src, attributes } = await getImage({ src: img });
-      return [key, { src, width: attributes.width, height: attributes.height }];
+      return [key, { src, width: attributes.width, height: attributes.height }] as const;
     })
   )
 );
 
-// A path in beforeAfter.json with no matching import above used to fall back to the
-// raw /src/... path, which 404s on the built site. Fail the build instead.
-const resolveImage = (path: string): SliderImage => {
-  const image = imageMap[path];
-  if (!image) {
-    throw new Error(`BeforeAfterGallery: "${path}" is not imported in imageMapRaw.`);
-  }
-  return image;
-};
+// A path in beforeAfter.json with no matching import above fails the build, instead of 404ing on the site.
+const resolveImage = (path: string) => must(imageMap.get(path), path);
 ---
 
 <section class="py-16">

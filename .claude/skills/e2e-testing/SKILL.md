@@ -1,7 +1,7 @@
 ---
 name: e2e-testing
 description: Expert at writing, debugging, running, and fixing the Playwright E2E (browser) tests for the Cross Creeks Dental website. Use when the user asks about E2E or browser tests, Playwright, specs, page objects, data-testid attributes, testing the contact form, carousels or before/after sliders, debugging a browser test failure or a failed Playwright run on a pull request, or running the E2E suite. Applies this project's browser testing standards with strict enforcement.
-allowed-tools: Read, Edit, Write, Glob, Grep, Bash(npm run test:e2e*), Bash(npm run check*), Bash(npx playwright test*)
+allowed-tools: Read, Edit, Write, Glob, Grep, Bash(npm run test:e2e*), Bash(npm run check*), Bash(npm run lint*), Bash(npm run format*), Bash(npx playwright test*)
 ---
 
 # E2E Testing Skill - Cross Creeks Dental
@@ -145,10 +145,12 @@ A new page needs no new test: add it to `URLS`, and `pages.test.ts` covers it.
 
 ## 7. Commands
 
-| Command            | Purpose                                                       |
-| ------------------ | ------------------------------------------------------------- |
-| `npm run test:e2e` | Build the site and run everything, both screens - **DEFAULT** |
-| `npm run check`    | Type check, including the tests                               |
+| Command            | Purpose                                                                                         |
+| ------------------ | ----------------------------------------------------------------------------------------------- |
+| `npm run test:e2e` | Build the site and run everything, both screens - **DEFAULT**                                   |
+| `npm run check`    | Type check, including the tests                                                                 |
+| `npm run lint`     | Lint. Where a value cannot be missing, use `must(value)` from `src/utils/must.ts`, not `value!` |
+| `npm run format`   | Format                                                                                          |
 
 ```bash
 npx playwright test --project=desktop tests/e2e/contact.test.ts

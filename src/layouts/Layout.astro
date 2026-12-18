@@ -14,14 +14,18 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const socialImage = new URL(image, Astro.site);
 
 // Derive opening hours from the machine-readable schedule in businessInfo.json
-const openingHoursSpecification = Object.entries(businessInfo.hours.schedule)
-  .filter(([, times]) => times)
-  .map(([day, times]) => ({
-    "@type": "OpeningHoursSpecification",
-    "dayOfWeek": day.charAt(0).toUpperCase() + day.slice(1),
-    "opens": times!.open,
-    "closes": times!.close,
-  }));
+const openingHoursSpecification = Object.entries(businessInfo.hours.schedule).flatMap(([day, times]) =>
+  times
+    ? [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": day.charAt(0).toUpperCase() + day.slice(1),
+          "opens": times.open,
+          "closes": times.close,
+        },
+      ]
+    : []
+);
 
 // LocalBusiness Schema.org structured data
 const schemaData = {
@@ -46,7 +50,7 @@ const schemaData = {
     "latitude": 39.9199873,
     "longitude": -82.7839474
   },
-  "openingHoursSpecification": openingHoursSpecification,
+  openingHoursSpecification,
   "sameAs": [
     "https://www.facebook.com/crosscreeksdental/",
     "https://www.instagram.com/crosscreeksdental/",

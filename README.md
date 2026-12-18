@@ -89,6 +89,8 @@ All commands are run from the root of the project:
 | `npm run build`           | Build production site to `./dist/` (includes review fetch)     |
 | `npm run preview`         | Preview your build locally, before deploying                   |
 | `npm run check`           | Type check the project                                         |
+| `npm run lint`            | Lint with Oxlint (needs Node 22.18 or later)                   |
+| `npm run format`          | Format with Oxfmt; `format:check` only checks                  |
 | `npm run test:e2e`        | Build the site and run the browser tests (needs Google Chrome) |
 | `npm run astro ...`       | Run CLI commands like `astro add`, `astro check`               |
 | `npm run astro -- --help` | Get help using the Astro CLI                                   |
@@ -103,6 +105,8 @@ Every pull request runs these checks, each in its own workflow:
 
 - **[Astro check](.github/workflows/astro-check.yml)**: the types
 - **[Playwright](.github/workflows/playwright.yml)**: the build and the browser tests
+- **[Oxfmt](.github/workflows/oxfmt.yml)**: the format. It does not read `.astro` files
+- **[Oxlint](.github/workflows/oxlint.yml)**: code quality, with [Cloudflare's anti-slop rules](https://github.com/cloudflare/oxlint-config). It reads the code in `.astro` files too
 - **[Semgrep](.github/workflows/semgrep.yml)**: security problems and leaked secrets. It does not read scripts inside `.astro` files
 
 Workflows name each GitHub action by its full commit, with the version in a comment; Semgrep fails a plain version tag.
