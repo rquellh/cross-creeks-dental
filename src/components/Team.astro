@@ -1,7 +1,9 @@
 ---
+import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
 import teamData from '../data/team.json';
 import doctorsData from '../data/doctors.json';
+import { must } from '../utils/must';
 import drQuellhorst from '../assets/images/doctors/dr-quellhorst.png';
 import drZaino from '../assets/images/doctors/dr-zaino.png';
 import angela from '../assets/images/team/angela.png';
@@ -14,19 +16,19 @@ import becky from '../assets/images/team/becky.png';
 import nora from '../assets/images/team/nora.png';
 import heidi from '../assets/images/team/heidi.png';
 
-const imageMap: Record<string, any> = {
-  '/src/assets/images/doctors/dr-quellhorst.png': drQuellhorst,
-  '/src/assets/images/doctors/dr-zaino.png': drZaino,
-  '/src/assets/images/team/angela.png': angela,
-  '/src/assets/images/team/lauren.png': lauren,
-  '/src/assets/images/team/catherine.png': catherine,
-  '/src/assets/images/team/paige.png': paige,
-  '/src/assets/images/team/tiffany.png': tiffany,
-  '/src/assets/images/team/rachel.png': rachel,
-  '/src/assets/images/team/becky.png': becky,
-  '/src/assets/images/team/nora.png': nora,
-  '/src/assets/images/team/heidi.png': heidi,
-};
+const imageMap = new Map<string, ImageMetadata>([
+  ['/src/assets/images/doctors/dr-quellhorst.png', drQuellhorst],
+  ['/src/assets/images/doctors/dr-zaino.png', drZaino],
+  ['/src/assets/images/team/angela.png', angela],
+  ['/src/assets/images/team/lauren.png', lauren],
+  ['/src/assets/images/team/catherine.png', catherine],
+  ['/src/assets/images/team/paige.png', paige],
+  ['/src/assets/images/team/tiffany.png', tiffany],
+  ['/src/assets/images/team/rachel.png', rachel],
+  ['/src/assets/images/team/becky.png', becky],
+  ['/src/assets/images/team/nora.png', nora],
+  ['/src/assets/images/team/heidi.png', heidi],
+]);
 
 interface TeamMember {
   id: string;
@@ -35,8 +37,8 @@ interface TeamMember {
   image: string;
 }
 
-const doctors: TeamMember[] = doctorsData;
-const staff: TeamMember[] = teamData;
+const doctors: Array<TeamMember> = doctorsData;
+const staff: Array<TeamMember> = teamData;
 const allTeam = [...doctors, ...staff];
 ---
 
@@ -63,7 +65,7 @@ const allTeam = [...doctors, ...staff];
               <div class="relative mb-6 mt-[40px]">
                 <div class="absolute bottom-0 left-1/2 -translate-x-1/2 rounded-full bg-bg-main-darker w-52 h-52"></div>
                 <Image
-                  src={imageMap[member.image] || member.image}
+                  src={must(imageMap.get(member.image), member.image)}
                   alt={member.name}
                   class="relative z-10 w-52 h-[248px] object-cover object-bottom mx-auto [border-radius:0_0_104px_104px]"
                 />
@@ -109,23 +111,26 @@ const allTeam = [...doctors, ...staff];
 </section>
 
 <script is:inline>
-  (function() {
-    var loaded = false;
-    var container = document.getElementById('fb-feed-container');
-    if (!container) return;
+  (() => {
+    const container = document.getElementById('fb-feed-container');
+    if (!container) {
+      return;
+    }
 
-    var observer = new IntersectionObserver(function(entries) {
-      if (entries[0].isIntersecting && !loaded) {
-        loaded = true;
-        observer.disconnect();
-        var script = document.createElement('script');
-        script.src = 'https://connect.facebook.net/en_US/sdk.js#xfbml=1&version=v24.0';
-        script.async = true;
-        script.defer = true;
-        script.crossOrigin = 'anonymous';
-        document.body.appendChild(script);
-      }
-    }, { rootMargin: '200px' });
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting) {
+          observer.disconnect();
+          const script = document.createElement('script');
+          script.src = 'https://connect.facebook.net/en_US/sdk.js#xfbml=1&version=v24.0';
+          script.async = true;
+          script.defer = true;
+          script.crossOrigin = 'anonymous';
+          document.body.append(script);
+        }
+      },
+      { rootMargin: '200px' }
+    );
 
     observer.observe(container);
   })();

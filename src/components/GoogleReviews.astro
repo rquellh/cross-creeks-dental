@@ -13,7 +13,7 @@ interface Review {
 }
 
 // Import reviews from JSON file (generated at build time)
-const reviews: Review[] = reviewsData;
+const reviews: Array<Review> = reviewsData;
 const { totalReviews, averageRating } = metadata;
 ---
 

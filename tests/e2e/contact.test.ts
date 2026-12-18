@@ -1,3 +1,5 @@
+import type { Route } from '@playwright/test';
+import { must } from '../../src/utils/must.ts';
 import { test, expect } from './fixtures.ts';
 import { ContactPage, MESSAGE } from './pages/ContactPage.ts';
 import { FORM_SERVICE, URLS } from './vars.ts';
@@ -6,13 +8,10 @@ const CORS = { 'access-control-allow-origin': '*' };
 
 test('a message is sent with every field, and the patient is told', async ({ sitePage }) => {
   const contactPage = new ContactPage(sitePage);
-  const sent: Array<string> = [];
-  let answer = () => {};
-  const answered = new Promise<void>((resolve) => (answer = resolve));
-  await sitePage.route(FORM_SERVICE, async (route) => {
-    sent.push(route.request().postData() ?? '');
-    await answered;
-    await route.fulfill({ headers: CORS, json: { success: true } });
+  // Each message is held here until the test answers it.
+  const sent: Array<Route> = [];
+  await sitePage.route(FORM_SERVICE, (route) => {
+    sent.push(route);
   });
 
   await test.step('An empty form is not sent', async () => {
@@ -31,16 +30,17 @@ test('a message is sent with every field, and the patient is told', async ({ sit
 
   await test.step('The message arrived once, with every field', async () => {
     await expect.poll(() => sent.length).toBe(1);
+    const body = must(must(sent[0]).request().postData());
     for (const [field, value] of Object.entries(MESSAGE)) {
-      expect(sent[0]).toMatch(new RegExp(`name="${field}"\\s+${value.replace('?', '\\?')}\\s`));
+      expect(body).toContain(`name="${field}"\r\n\r\n${value}\r\n`);
     }
-    expect(sent[0], 'the key that delivers it to the office').toMatch(
+    expect(body, 'the key that delivers it to the office').toMatch(
       /name="access_key"\s+[\w-]{36}\s/,
     );
   });
 
   await test.step('The patient sees that it was sent, and the form is empty', async () => {
-    answer();
+    await must(sent[0]).fulfill({ headers: CORS, json: { success: true } });
     await expect(contactPage.success).toBeVisible();
     await expect(contactPage.error).toBeHidden();
     await expect(contactPage.message).toHaveValue('');

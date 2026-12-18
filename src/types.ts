@@ -4,7 +4,7 @@ export interface Service {
   description: string;
   icon: string;
   image: string;
-  items: string[];
+  items: Array<string>;
   link?: { href: string; label: string };
 }
 

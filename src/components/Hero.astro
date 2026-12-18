@@ -127,11 +127,16 @@ const transparentGif = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAA
 <script>
   import businessInfo from '../data/businessInfo.json';
 
+  const toMin = (hhmm: string) => {
+    const [h, m] = hhmm.split(':').map(Number);
+    return h * 60 + m;
+  };
+
   function updateOfficeStatus() {
     const pill = document.getElementById('office-status-pill');
     const dot = document.getElementById('office-status-dot');
     const text = document.getElementById('office-status-text');
-    if (!pill || !dot || !text) return;
+    if (!pill || !dot || !text) {return;}
 
     // Current weekday + minutes-of-day in the office's timezone (DST-correct, device-tz-independent)
     const parts = new Intl.DateTimeFormat('en-US', {
@@ -146,10 +151,6 @@ const transparentGif = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAA
     const nowMin = Number(get('hour')) * 60 + Number(get('minute'));
 
     const today = businessInfo.hours.schedule[dayKey];
-    const toMin = (hhmm: string) => {
-      const [h, m] = hhmm.split(':').map(Number);
-      return h * 60 + m;
-    };
     const isOpen = !!today && nowMin >= toMin(today.open) && nowMin < toMin(today.close);
 
     if (isOpen) {

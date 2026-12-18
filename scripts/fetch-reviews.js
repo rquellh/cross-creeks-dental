@@ -1,13 +1,11 @@
-import { writeFileSync, mkdirSync } from 'fs';
-import { dirname, join } from 'path';
-import { fileURLToPath } from 'url';
+import { writeFileSync, mkdirSync } from 'node:fs';
+import { join } from 'node:path';
 import dotenv from 'dotenv';
 
 // Load environment variables from .env file
 dotenv.config();
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
+const __dirname = import.meta.dirname;
 
 const GOOGLE_PLACES_API_KEY = process.env.GOOGLE_PLACES_API_KEY;
 const GOOGLE_PLACE_ID = process.env.GOOGLE_PLACE_ID;
@@ -116,7 +114,7 @@ async function main() {
 
   // Write reviews to file
   const reviewsPath = join(dataDir, 'reviews.json');
-  writeFileSync(reviewsPath, JSON.stringify(data.reviews, null, 2), 'utf-8');
+  writeFileSync(reviewsPath, JSON.stringify(data.reviews, null, 2), 'utf8');
 
   // Write metadata to separate file
   const metadataPath = join(dataDir, 'reviews-metadata.json');
@@ -131,7 +129,7 @@ async function main() {
       null,
       2,
     ),
-    'utf-8',
+    'utf8',
   );
 
   console.log(`\n📝 Reviews saved to: ${reviewsPath}`);
@@ -139,4 +137,8 @@ async function main() {
   console.log('✨ Review fetch complete!\n');
 }
 
-main().catch(console.error);
+try {
+  await main();
+} catch (error) {
+  console.error(error);
+}
