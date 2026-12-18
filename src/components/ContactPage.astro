@@ -1,7 +1,7 @@
 ---
-import { MapPin, Phone, Mail, Clock } from 'lucide-react';
+import { MapPin, Phone, Mail, Clock } from '@lucide/astro';
 import businessInfo from '../data/businessInfo.json';
-import ContactForm from './ContactForm';
+import ContactForm from './ContactForm.astro';
 import { telHref, mailtoHref } from '../utils/contactLinks';
 
 // Format a schedule entry ("08:00"/"17:00") as "8:00 AM - 5:00 PM", or "Closed" for null days
@@ -96,7 +96,7 @@ const contactInfo: ContactItem[] = [
       <!-- Contact Form -->
       <div>
         <h2 class="text-2xl font-bold text-brand-deep mb-6">Send Us a Message</h2>
-        <ContactForm client:visible />
+        <ContactForm />
       </div>
     </div>
   </div>

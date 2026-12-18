@@ -1,6 +1,7 @@
 ---
 import { getImage } from 'astro:assets';
-import BeforeAfterSliderClient, { type SliderImage } from './BeforeAfterSliderClient';
+import BeforeAfterSlider from './BeforeAfterSlider.astro';
+import type { SliderImage } from '../types';
 import beforeAfterData from '../data/beforeAfter.json';
 
 // Import all before/after images
@@ -73,8 +74,7 @@ const resolveImage = (path: string): SliderImage => {
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
       {beforeAfterData.map((item) => (
-        <BeforeAfterSliderClient
-          client:visible
+        <BeforeAfterSlider
           title={item.title}
           beforeImage={resolveImage(item.beforeImage)}
           afterImage={resolveImage(item.afterImage)}

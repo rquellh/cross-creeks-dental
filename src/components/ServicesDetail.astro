@@ -1,5 +1,5 @@
 ---
-import { Shield, Sparkles, Undo2, AlertCircle, Users, Smile } from 'lucide-react';
+import { Shield, Sparkles, Undo2, CircleAlert, Users, Smile } from '@lucide/astro';
 import servicesData from '../data/servicesDetail.json';
 import Button from './Button.astro';
 import type { Service } from '../types';
@@ -10,7 +10,7 @@ const iconMap: Record<string, any> = {
   Shield,
   Sparkles,
   Undo2,
-  AlertCircle,
+  AlertCircle: CircleAlert,
   Users,
   Smile
 };
@@ -34,7 +34,7 @@ const iconMap: Record<string, any> = {
             class="bg-white p-6 rounded-lg shadow-sm hover:shadow-md transition-shadow duration-200"
           >
             <div class="flex justify-center items-center mb-4">
-              <IconComponent className="w-12 h-12 text-brand-deep" />
+              <IconComponent class="w-12 h-12 text-brand-deep" />
             </div>
             <h2 class="text-xl font-bold text-brand-deep mb-3 text-center">
               {service.title}

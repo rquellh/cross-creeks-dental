@@ -1,5 +1,5 @@
 ---
-import { Phone, MapPin, Clock, AlertCircle } from 'lucide-react';
+import { Phone, MapPin, Clock, CircleAlert } from '@lucide/astro';
 import businessInfo from '../data/businessInfo.json';
 import Button from './Button.astro';
 import { telHref } from '../utils/contactLinks';
@@ -36,7 +36,7 @@ const stepRow = 'py-4 first:pt-0 last:pb-0 sm:grid sm:grid-cols-[13rem_1fr] sm:g
       Same-day emergency appointments for new and existing patients during office hours.
     </p>
     <Button href={telHref}>
-      <Phone className="inline-block w-5 h-5 mr-2 -mt-0.5" aria-hidden="true" />
+      <Phone class="inline-block w-5 h-5 mr-2 -mt-0.5" aria-hidden="true" />
       Call {businessInfo.phone}
     </Button>
   </div>
@@ -112,7 +112,7 @@ const stepRow = 'py-4 first:pt-0 last:pb-0 sm:grid sm:grid-cols-[13rem_1fr] sm:g
       </div>
 
       <div class="flex items-start gap-3 bg-white border-l-4 border-brand-medium rounded-lg shadow-sm p-5 md:p-6">
-        <AlertCircle className="w-6 h-6 mt-0.5 text-brand-deep flex-shrink-0" aria-hidden="true" />
+        <CircleAlert class="w-6 h-6 mt-0.5 text-brand-deep flex-shrink-0" aria-hidden="true" />
         <p class="text-gray-700 leading-relaxed">
           <strong class="font-semibold text-brand-deep">Need medical care right away?</strong> Go to the nearest emergency room or urgent care if you have trouble breathing or swallowing, bleeding that won't stop, or a serious injury to your face or jaw.
         </p>
