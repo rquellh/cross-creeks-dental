@@ -1,7 +1,8 @@
+import { telHref } from '../utils/contactLinks';
+import { formatHours } from '../utils/hours';
 // Visible question-and-answer content for the services and insurance pages.
 // Rendered by Faq.astro as plain headings and paragraphs (no FAQPage structured data).
 import businessInfo from './businessInfo.json';
-import { telHref } from '../utils/contactLinks';
 
 export interface FaqLink {
   href: string;
@@ -13,25 +14,15 @@ export type FaqAnswerPart = string | FaqLink;
 
 export interface FaqItem {
   question: string;
-  answer: FaqAnswerPart[];
+  answer: Array<FaqAnswerPart>;
 }
-
-// Format a schedule entry ("08:00"/"17:00") as "8:00 AM - 5:00 PM", or "Closed" for null days
-const formatHours = (times: { open: string; close: string } | null) => {
-  if (!times) return 'Closed';
-  const toLabel = (hhmm: string) => {
-    const [h, m] = hhmm.split(':').map(Number);
-    return new Date(2000, 0, 1, h, m).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
-  };
-  return `${toLabel(times.open)} - ${toLabel(times.close)}`;
-};
 
 // Monday - Thursday hours, e.g. "8:00 AM - 5:00 PM"
 export const openHours = formatHours(businessInfo.hours.schedule.monday);
 
 const phone: FaqLink = { href: telHref, text: businessInfo.phone };
 
-export const servicesFaqs: FaqItem[] = [
+export const servicesFaqs: Array<FaqItem> = [
   {
     question: 'Do you offer Invisalign?',
     answer: [
@@ -76,7 +67,7 @@ export const servicesFaqs: FaqItem[] = [
   },
 ];
 
-export const insuranceFaqs: FaqItem[] = [
+export const insuranceFaqs: Array<FaqItem> = [
   {
     question: 'How can I find out what my insurance covers?',
     answer: [
@@ -95,9 +86,7 @@ export const insuranceFaqs: FaqItem[] = [
   },
   {
     question: 'What should I bring to my appointment?',
-    answer: [
-      'Bring your insurance card and a photo ID.',
-    ],
+    answer: ['Bring your insurance card and a photo ID.'],
   },
   {
     question: "What if I don't have dental insurance?",

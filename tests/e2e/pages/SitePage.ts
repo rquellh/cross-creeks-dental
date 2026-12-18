@@ -15,16 +15,16 @@ export class SitePage {
 
   /** Every image has a picture, including those that only load when scrolled to. */
   async expectImagesLoaded(): Promise<void> {
-    await this.images.evaluateAll((images) => {
-      for (const image of images as Array<HTMLImageElement>) {
+    await this.images.evaluateAll((images: Array<HTMLImageElement>) => {
+      for (const image of images) {
         image.loading = 'eager';
       }
     });
     const broken = () =>
-      this.images.evaluateAll((images) =>
-        (images as Array<HTMLImageElement>)
-          .filter((image) => !image.complete || image.naturalWidth === 0)
-          .map((image) => image.currentSrc || image.src),
+      this.images.evaluateAll((images: Array<HTMLImageElement>) =>
+        images.flatMap((image) =>
+          image.complete && image.naturalWidth > 0 ? [] : [image.currentSrc || image.src],
+        ),
       );
     await expect.poll(broken, 'images that did not load').toEqual([]);
   }

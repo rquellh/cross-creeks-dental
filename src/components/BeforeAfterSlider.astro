@@ -70,8 +70,11 @@ const { beforeImage, afterImage, title } = Astro.props;
 
 <script>
   document.querySelectorAll<HTMLElement>('[data-slider]').forEach((slider) => {
-    const before = slider.querySelector<HTMLElement>('[data-slider-before]')!;
-    const handle = slider.querySelector<HTMLElement>('[data-slider-handle]')!;
+    const before = slider.querySelector<HTMLElement>('[data-slider-before]');
+    const handle = slider.querySelector<HTMLElement>('[data-slider-handle]');
+    if (!before || !handle) {
+      return;
+    }
 
     const moveTo = (clientX: number) => {
       const rect = slider.getBoundingClientRect();

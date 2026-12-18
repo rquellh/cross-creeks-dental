@@ -53,17 +53,20 @@ Modern, mobile-responsive website for Cross Creeks Dental, a dental practice loc
 ### Installation
 
 1. Clone the repository:
+
 ```sh
 git clone https://github.com/rquellh/cross-creeks-dental.git
 cd cross-creeks-dental
 ```
 
 2. Install dependencies:
+
 ```sh
 npm install
 ```
 
 3. Create environment file:
+
 ```sh
 cp .env.example .env
 ```
@@ -78,17 +81,19 @@ See [.env.example](.env.example) for detailed setup instructions.
 
 All commands are run from the root of the project:
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run fetch-reviews`   | Manually fetch Google reviews                    |
-| `npm run build`           | Build production site to `./dist/` (includes review fetch) |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run check`           | Type check the project                           |
+| Command                   | Action                                                         |
+| :------------------------ | :------------------------------------------------------------- |
+| `npm install`             | Installs dependencies                                          |
+| `npm run dev`             | Starts local dev server at `localhost:4321`                    |
+| `npm run fetch-reviews`   | Manually fetch Google reviews                                  |
+| `npm run build`           | Build production site to `./dist/` (includes review fetch)     |
+| `npm run preview`         | Preview your build locally, before deploying                   |
+| `npm run check`           | Type check the project                                         |
+| `npm run lint`            | Lint with Oxlint (needs Node 22.18 or later)                   |
+| `npm run format`          | Format with Oxfmt; `format:check` only checks                  |
 | `npm run test:e2e`        | Build the site and run the browser tests (needs Google Chrome) |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check`               |
+| `npm run astro -- --help` | Get help using the Astro CLI                                   |
 
 ## Testing
 
@@ -100,6 +105,8 @@ Every pull request runs these checks, each in its own workflow:
 
 - **[Astro check](.github/workflows/astro-check.yml)**: the types
 - **[Playwright](.github/workflows/playwright.yml)**: the build and the browser tests
+- **[Oxfmt](.github/workflows/oxfmt.yml)**: the format. It does not read `.astro` files
+- **[Oxlint](.github/workflows/oxlint.yml)**: code quality, with [Cloudflare's anti-slop rules](https://github.com/cloudflare/oxlint-config). It reads the code in `.astro` files too
 - **[Semgrep](.github/workflows/semgrep.yml)**: security problems and leaked secrets. It does not read scripts inside `.astro` files
 
 Workflows name each GitHub action by its full commit, with the version in a comment; Semgrep fails a plain version tag.
@@ -116,6 +123,7 @@ The site is deployed to GitHub Pages at: https://rquellh.github.io/cross-creeks-
 ### GitHub Secrets Required
 
 Add these secrets in your repository settings (Settings > Secrets and variables > Actions):
+
 - `GOOGLE_PLACES_API_KEY`
 - `GOOGLE_PLACE_ID`
 

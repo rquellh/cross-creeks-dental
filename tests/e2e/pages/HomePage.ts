@@ -1,5 +1,6 @@
 import { expect } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
+import { must } from '../../../src/utils/must.ts';
 
 /** A carousel. Flickity adds the dots and the class names when it starts. */
 export class Carousel {
@@ -18,7 +19,7 @@ export class Carousel {
   /** Drag one slide to the left with the mouse. */
   async dragLeft(): Promise<void> {
     await this.root.scrollIntoViewIfNeeded();
-    const box = (await this.root.boundingBox())!;
+    const box = must(await this.root.boundingBox());
     const y = box.y + box.height / 3;
     const middle = box.x + box.width / 2;
     await this.root.page().mouse.move(middle, y);
