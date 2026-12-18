@@ -1,6 +1,6 @@
 # Cross Creeks Dental Website
 
-Modern, mobile-responsive website for Cross Creeks Dental, a dental practice located in Pickerington, OH. Built with Astro and React, featuring automated Google Reviews integration and deployed to GitHub Pages.
+Modern, mobile-responsive website for Cross Creeks Dental, a dental practice located in Pickerington, OH. Built with Astro, featuring automated Google Reviews integration and deployed to GitHub Pages.
 
 ## Features
 
@@ -15,12 +15,11 @@ Modern, mobile-responsive website for Cross Creeks Dental, a dental practice loc
 ## Tech Stack
 
 - **[Astro](https://astro.build)** 5.14.1 - Static site framework
-- **[React](https://react.dev)** 19.2 - Interactive components
 - **[Tailwind CSS](https://tailwindcss.com)** 4.1 - Styling
 - **[TypeScript](https://www.typescriptlang.org/)** - Type safety
 - **[Flickity](https://flickity.metafizzy.co/)** - Carousel functionality
 - **[Google Places API](https://developers.google.com/maps/documentation/places/web-service)** - Reviews integration
-- **[Lucide React](https://lucide.dev/)** - Icons
+- **[Lucide](https://lucide.dev/)** - Icons
 
 ## Project Structure
 
@@ -32,10 +31,11 @@ Modern, mobile-responsive website for Cross Creeks Dental, a dental practice loc
 ├── scripts/                # Build-time scripts (Google Reviews fetcher)
 ├── src/
 │   ├── assets/            # Optimized image assets
-│   ├── components/        # Reusable React and Astro components
+│   ├── components/        # Reusable Astro components
 │   ├── data/              # JSON data files (reviews, services, team info)
 │   ├── layouts/           # Page layout templates
 │   ├── pages/             # File-based routing (each file = route)
+│   ├── scripts/           # Client-side scripts
 │   └── styles/            # Global CSS styles
 ├── astro.config.mjs       # Astro configuration
 ├── tailwind.config.js     # Tailwind CSS configuration

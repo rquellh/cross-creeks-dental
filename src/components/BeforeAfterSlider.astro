@@ -1,0 +1,101 @@
+---
+import { ChevronLeft, ChevronRight } from '@lucide/astro';
+import type { SliderImage } from '../types';
+
+interface Props {
+  beforeImage: SliderImage;
+  afterImage: SliderImage;
+  title: string;
+}
+
+const { beforeImage, afterImage, title } = Astro.props;
+---
+
+<div class="w-full">
+  <h3 class="text-2xl font-bold text-brand-deep mb-4 text-center">{title}</h3>
+  <div
+    data-slider
+    class="relative w-full aspect-[4/3] overflow-hidden rounded-lg cursor-ew-resize select-none shadow-lg"
+  >
+    {/* After Image (Background) */}
+    <div class="absolute inset-0">
+      <img
+        src={afterImage.src}
+        width={afterImage.width}
+        height={afterImage.height}
+        alt={`${title}: after treatment`}
+        loading="lazy"
+        decoding="async"
+        class="w-full h-full object-cover"
+        draggable="false"
+      />
+      <div class="absolute bottom-4 right-4 bg-white text-brand-deep px-3 py-1 rounded text-sm font-semibold">
+        After
+      </div>
+    </div>
+
+    {/* Before Image (Foreground with clip) */}
+    <div data-slider-before class="absolute inset-0" style="clip-path: inset(0 50% 0 0)">
+      <img
+        src={beforeImage.src}
+        width={beforeImage.width}
+        height={beforeImage.height}
+        alt={`${title}: before treatment`}
+        loading="lazy"
+        decoding="async"
+        class="w-full h-full object-cover"
+        draggable="false"
+      />
+      <div class="absolute bottom-4 left-4 bg-white text-brand-deep px-3 py-1 rounded text-sm font-semibold">
+        Before
+      </div>
+    </div>
+
+    {/* Slider Line and Handle */}
+    <div
+      data-slider-handle
+      class="absolute top-0 bottom-0 w-1 bg-white shadow-lg"
+      style="left: 50%; transform: translateX(-50%)"
+    >
+      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center">
+        <ChevronLeft class="w-4 h-4 text-brand-deep absolute left-1" />
+        <ChevronRight class="w-4 h-4 text-brand-deep absolute right-1" />
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-slider]').forEach((slider) => {
+    const before = slider.querySelector<HTMLElement>('[data-slider-before]')!;
+    const handle = slider.querySelector<HTMLElement>('[data-slider-handle]')!;
+
+    const moveTo = (clientX: number) => {
+      const rect = slider.getBoundingClientRect();
+      const position = Math.max(0, Math.min(100, ((clientX - rect.left) / rect.width) * 100));
+      before.style.clipPath = `inset(0 ${100 - position}% 0 0)`;
+      handle.style.left = `${position}%`;
+    };
+    const onMouseMove = (e: MouseEvent) => moveTo(e.clientX);
+    const onTouchMove = (e: TouchEvent) => moveTo(e.touches[0].clientX);
+
+    // Listen on the document while dragging so the drag continues outside the slider.
+    const start = () => {
+      document.addEventListener('mousemove', onMouseMove);
+      document.addEventListener('mouseup', stop);
+      document.addEventListener('touchmove', onTouchMove, { passive: true });
+      document.addEventListener('touchend', stop);
+      document.addEventListener('touchcancel', stop);
+    };
+    const stop = () => {
+      document.removeEventListener('mousemove', onMouseMove);
+      document.removeEventListener('mouseup', stop);
+      document.removeEventListener('touchmove', onTouchMove);
+      document.removeEventListener('touchend', stop);
+      document.removeEventListener('touchcancel', stop);
+    };
+
+    slider.addEventListener('mousedown', start);
+    slider.addEventListener('touchstart', start, { passive: true });
+  });
+</script>
