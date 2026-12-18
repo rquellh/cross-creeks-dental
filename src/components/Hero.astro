@@ -58,7 +58,7 @@ const transparentGif = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAA
           Love your smile
         </h1>
         <p class="text-xl md:text-2xl mb-8 text-brand-deep">
-          Whether it's been 6 months or 6 years since your last visit, we're here to help you—no judgment, just great care.
+          Whether it's been 6 months or 6 years since your last visit, we're here to help. No judgment, just great care.
         </p>
         <div class="flex flex-col sm:flex-row gap-6 sm:gap-4">
           <Button
@@ -158,11 +158,11 @@ const transparentGif = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAA
         hour: 'numeric',
         minute: '2-digit',
       });
-      text.textContent = `Open now — closes ${closeLabel}`;
+      text.textContent = `Open now · Closes ${closeLabel}`;
       dot.classList.remove('bg-accent-coral');
       dot.classList.add('bg-green-500');
     } else {
-      text.textContent = 'Office closed — concierge is taking calls';
+      text.textContent = 'Office closed · Concierge is taking calls';
       dot.classList.remove('bg-green-500');
       dot.classList.add('bg-accent-coral');
     }
