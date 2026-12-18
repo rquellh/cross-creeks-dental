@@ -8,7 +8,9 @@
     "prebuild": "npm run fetch-reviews",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "check": "astro check",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.8",
@@ -21,6 +23,7 @@
     "typescript": "^5.9.3"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.1",
     "@types/flickity": "^2.2.11",
     "dotenv": "^17.2.3"
   }

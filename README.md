@@ -85,8 +85,16 @@ All commands are run from the root of the project:
 | `npm run fetch-reviews`   | Manually fetch Google reviews                    |
 | `npm run build`           | Build production site to `./dist/` (includes review fetch) |
 | `npm run preview`         | Preview your build locally, before deploying     |
+| `npm run check`           | Type check the project                           |
+| `npm run test:e2e`        | Build the site and run the browser tests (needs Google Chrome) |
 | `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
 | `npm run astro -- --help` | Get help using the Astro CLI                     |
+
+## Testing
+
+Playwright tests in `tests/e2e` open the built site in Google Chrome, at desktop and phone sizes. They never reach other
+sites, so the contact form sends nothing. [checks.yml](.github/workflows/checks.yml) runs the type check, build and
+browser tests on every pull request. See [the e2e-testing skill](.claude/skills/e2e-testing/SKILL.md) for how to write them.
 
 ## Deployment
 
