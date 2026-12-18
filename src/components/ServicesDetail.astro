@@ -3,17 +3,18 @@ import { Shield, Sparkles, Undo2, CircleAlert, Users, Smile } from '@lucide/astr
 import servicesData from '../data/servicesDetail.json';
 import Button from './Button.astro';
 import type { Service } from '../types';
+import { must } from '../utils/must';
 
-const services: Service[] = servicesData;
+const services: Array<Service> = servicesData;
 
-const iconMap: Record<string, any> = {
-  Shield,
-  Sparkles,
-  Undo2,
-  AlertCircle: CircleAlert,
-  Users,
-  Smile
-};
+const iconMap = new Map<string, typeof Shield>([
+  ['Shield', Shield],
+  ['Sparkles', Sparkles],
+  ['Undo2', Undo2],
+  ['AlertCircle', CircleAlert],
+  ['Users', Users],
+  ['Smile', Smile],
+]);
 ---
 
 <section class="py-16">
@@ -27,7 +28,7 @@ const iconMap: Record<string, any> = {
 
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
       {services.map((service) => {
-        const IconComponent = iconMap[service.icon];
+        const IconComponent = must(iconMap.get(service.icon), service.icon);
 
         return (
           <div

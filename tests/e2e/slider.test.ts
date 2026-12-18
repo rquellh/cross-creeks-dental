@@ -2,7 +2,10 @@ import { test } from './fixtures.ts';
 import { ServicesPage } from './pages/ServicesPage.ts';
 import { URLS } from './vars.ts';
 
-test('dragging a before/after slider moves the line and uncovers the picture', async ({ sitePage, hasTouch }) => {
+test('dragging a before/after slider moves the line and uncovers the picture', async ({
+  sitePage,
+  hasTouch,
+}) => {
   const servicesPage = new ServicesPage(sitePage);
 
   await test.step('The slider starts in the middle', async () => {

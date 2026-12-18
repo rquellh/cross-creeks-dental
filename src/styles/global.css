@@ -1,14 +1,14 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
 /* DM Serif Display, self-hosted from public/fonts (SIL Open Font License, see
    public/fonts/dm-serif-display-LICENSE.txt). Latin subset, regular only: no
    heading text is set in italic. */
 @font-face {
-  font-family: "DM Serif Display";
+  font-family: 'DM Serif Display';
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/dm-serif-display-latin-400-normal.woff2") format("woff2");
+  src: url('/fonts/dm-serif-display-latin-400-normal.woff2') format('woff2');
 }
 
 @theme {
@@ -36,7 +36,7 @@
   --color-brand: var(--color-brand-deep);
 
   /* Fonts */
-  --font-family-display: "DM Serif Display", serif;
+  --font-family-display: 'DM Serif Display', serif;
 }
 
 /* Custom utility classes */

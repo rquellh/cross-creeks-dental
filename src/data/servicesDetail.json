@@ -5,7 +5,14 @@
     "description": "Prevention is the foundation of good oral health. Catching problems early means less invasive treatments, lower costs, and healthier teeth for life.",
     "icon": "Shield",
     "image": "/images/services/preventive.png",
-    "items": ["Regular Cleanings", "Deep Cleanings (Scaling & Root Planing)", "Dental Exams", "Digital X-Rays", "Fluoride Treatments", "Dental Sealants"]
+    "items": [
+      "Regular Cleanings",
+      "Deep Cleanings (Scaling & Root Planing)",
+      "Dental Exams",
+      "Digital X-Rays",
+      "Fluoride Treatments",
+      "Dental Sealants"
+    ]
   },
   {
     "id": "cosmetic-dentistry",
@@ -13,7 +20,13 @@
     "description": "Enhance your smile with our cosmetic dentistry services designed to improve the appearance of your teeth while maintaining their health and function.",
     "icon": "Sparkles",
     "image": "/images/services/cosmetic.png",
-    "items": ["Teeth Whitening", "Porcelain Veneers/Crowns", "Bonding", "Smile Makeovers", "Tooth Recontouring"]
+    "items": [
+      "Teeth Whitening",
+      "Porcelain Veneers/Crowns",
+      "Bonding",
+      "Smile Makeovers",
+      "Tooth Recontouring"
+    ]
   },
   {
     "id": "restorative-dentistry",
@@ -21,7 +34,14 @@
     "description": "Restore your smile's function and appearance with our comprehensive restorative treatments using the latest technology and materials.",
     "icon": "Undo2",
     "image": "/images/services/restorative.png",
-    "items": ["Fillings", "Crowns & Bridges", "Dental Implants", "Full Dentures", "Partial Dentures", "Inlays & Onlays"]
+    "items": [
+      "Fillings",
+      "Crowns & Bridges",
+      "Dental Implants",
+      "Full Dentures",
+      "Partial Dentures",
+      "Inlays & Onlays"
+    ]
   },
   {
     "id": "emergency-care",
@@ -38,7 +58,13 @@
     "description": "We provide comprehensive dental care for the whole family, from children to seniors, in a comfortable and welcoming environment.",
     "icon": "Users",
     "image": "/images/services/family.png",
-    "items": ["Pediatric Dentistry", "Teen Dentistry", "Adult Dentistry", "Senior Care", "Special Needs Care"]
+    "items": [
+      "Pediatric Dentistry",
+      "Teen Dentistry",
+      "Adult Dentistry",
+      "Senior Care",
+      "Special Needs Care"
+    ]
   },
   {
     "id": "specialty-services",
@@ -46,6 +72,14 @@
     "description": "Advanced solutions for complex dental needs. From straightening teeth to relieving jaw pain and treating sleep apnea, we provide specialized care tailored to your unique situation.",
     "icon": "Smile",
     "image": "/images/services/orthodontics.png",
-    "items": ["Invisalign Clear Aligners", "Retainers", "Night Guards", "Jaw Pain/TMD Treatment", "Oral Sleep Apnea Appliance", "Nitrous Oxide (Laughing Gas)", "Oral Sedation"]
+    "items": [
+      "Invisalign Clear Aligners",
+      "Retainers",
+      "Night Guards",
+      "Jaw Pain/TMD Treatment",
+      "Oral Sleep Apnea Appliance",
+      "Nitrous Oxide (Laughing Gas)",
+      "Oral Sedation"
+    ]
   }
 ]
