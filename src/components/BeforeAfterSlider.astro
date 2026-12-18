@@ -13,10 +13,11 @@ const { beforeImage, afterImage, title } = Astro.props;
 
 <div class="w-full">
   <h3 class="text-2xl font-bold text-brand-deep mb-4 text-center">{title}</h3>
+  {/* touch-pan-y: a sideways drag moves the slider, and never scrolls or goes back a page */}
   <div
     data-slider
     data-testid="slider"
-    class="relative w-full aspect-[4/3] overflow-hidden rounded-lg cursor-ew-resize select-none shadow-lg"
+    class="relative w-full aspect-[4/3] overflow-hidden rounded-lg cursor-ew-resize touch-pan-y select-none shadow-lg"
   >
     {/* After Image (Background) */}
     <div class="absolute inset-0">
