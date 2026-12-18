@@ -1,0 +1,32 @@
+name: Semgrep
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+# A newer push to a pull request replaces the older run.
+concurrency:
+  group: semgrep-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  semgrep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    container:
+      image: semgrep/semgrep:1.190.0
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      # Free public rules, so it needs no Semgrep account or key. Any finding fails the check.
+      - name: Scan for security problems
+        run: >-
+          semgrep scan --error --metrics=off
+          --config p/default
+          --config p/javascript
+          --config p/typescript
+          --config p/secrets
+          --config p/github-actions

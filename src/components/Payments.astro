@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import { DollarSign, Banknote } from "lucide-react";
+import { DollarSign, Banknote } from "@lucide/astro";
 import Button from "./Button.astro";
 import visa from "../assets/images/payments/visa.png";
 import mastercard from "../assets/images/payments/mastercard.png";
@@ -53,7 +53,7 @@ const iconMap: Record<string, any> = {
                     class="max-h-12 max-w-full object-contain"
                   />
                 ) : IconComponent && (
-                  <IconComponent className="w-8 h-8 text-brand-deep" />
+                  <IconComponent class="w-8 h-8 text-brand-deep" />
                 )}
               </div>
               <h2 class="text-sm font-semibold text-gray-800">{method.name}</h2>

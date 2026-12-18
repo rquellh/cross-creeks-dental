@@ -1,6 +1,6 @@
 # Cross Creeks Dental Website
 
-Modern, mobile-responsive website for Cross Creeks Dental, a dental practice located in Pickerington, OH. Built with Astro and React, featuring automated Google Reviews integration and deployed to GitHub Pages.
+Modern, mobile-responsive website for Cross Creeks Dental, a dental practice located in Pickerington, OH. Built with Astro, featuring automated Google Reviews integration and deployed to GitHub Pages.
 
 ## Features
 
@@ -15,12 +15,11 @@ Modern, mobile-responsive website for Cross Creeks Dental, a dental practice loc
 ## Tech Stack
 
 - **[Astro](https://astro.build)** 5.14.1 - Static site framework
-- **[React](https://react.dev)** 19.2 - Interactive components
 - **[Tailwind CSS](https://tailwindcss.com)** 4.1 - Styling
 - **[TypeScript](https://www.typescriptlang.org/)** - Type safety
 - **[Flickity](https://flickity.metafizzy.co/)** - Carousel functionality
 - **[Google Places API](https://developers.google.com/maps/documentation/places/web-service)** - Reviews integration
-- **[Lucide React](https://lucide.dev/)** - Icons
+- **[Lucide](https://lucide.dev/)** - Icons
 
 ## Project Structure
 
@@ -32,10 +31,11 @@ Modern, mobile-responsive website for Cross Creeks Dental, a dental practice loc
 ├── scripts/                # Build-time scripts (Google Reviews fetcher)
 ├── src/
 │   ├── assets/            # Optimized image assets
-│   ├── components/        # Reusable React and Astro components
+│   ├── components/        # Reusable Astro components
 │   ├── data/              # JSON data files (reviews, services, team info)
 │   ├── layouts/           # Page layout templates
 │   ├── pages/             # File-based routing (each file = route)
+│   ├── scripts/           # Client-side scripts
 │   └── styles/            # Global CSS styles
 ├── astro.config.mjs       # Astro configuration
 ├── tailwind.config.js     # Tailwind CSS configuration
@@ -85,8 +85,24 @@ All commands are run from the root of the project:
 | `npm run fetch-reviews`   | Manually fetch Google reviews                    |
 | `npm run build`           | Build production site to `./dist/` (includes review fetch) |
 | `npm run preview`         | Preview your build locally, before deploying     |
+| `npm run check`           | Type check the project                           |
+| `npm run test:e2e`        | Build the site and run the browser tests (needs Google Chrome) |
 | `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
 | `npm run astro -- --help` | Get help using the Astro CLI                     |
+
+## Testing
+
+Playwright tests in `tests/e2e` open the built site in Google Chrome, at desktop and phone sizes. They never reach other
+sites, so the contact form sends nothing. See [the e2e-testing skill](.claude/skills/e2e-testing/SKILL.md) for how to
+write them.
+
+Every pull request runs these checks, each in its own workflow:
+
+- **[Astro check](.github/workflows/astro-check.yml)**: the types
+- **[Playwright](.github/workflows/playwright.yml)**: the build and the browser tests
+- **[Semgrep](.github/workflows/semgrep.yml)**: security problems and leaked secrets. It does not read scripts inside `.astro` files
+
+Workflows name each GitHub action by its full commit, with the version in a comment; Semgrep fails a plain version tag.
 
 ## Deployment
 
