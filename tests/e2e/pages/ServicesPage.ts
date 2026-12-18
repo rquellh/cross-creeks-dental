@@ -43,8 +43,13 @@ export class ServicesPage {
         const before = slider.querySelector<HTMLElement>('[data-testid="slider-before"]')!;
         const handle = slider.querySelector<HTMLElement>('[data-testid="slider-handle"]')!;
         const hidden = /inset\(\S+ ([\d.]+)%/.exec(before.style.clipPath);
-        return { line: Math.round(parseFloat(handle.style.left)), hidden: Math.round(Number(hidden?.[1])) };
+        return {
+          line: Math.round(parseFloat(handle.style.left)),
+          hidden: Math.round(Number(hidden?.[1])),
+        };
       });
-    await expect.poll(places).toEqual({ line: Math.round(share * 100), hidden: Math.round(100 - share * 100) });
+    await expect
+      .poll(places)
+      .toEqual({ line: Math.round(share * 100), hidden: Math.round(100 - share * 100) });
   }
 }

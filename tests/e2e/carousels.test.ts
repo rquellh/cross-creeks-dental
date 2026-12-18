@@ -10,7 +10,10 @@ test('the carousels move by their dots and by dragging', async ({ sitePage, isMo
     await homePage.waitForLoad();
   });
 
-  for (const [name, carousel] of Object.entries({ reviews: homePage.reviews, services: homePage.services })) {
+  for (const [name, carousel] of Object.entries({
+    reviews: homePage.reviews,
+    services: homePage.services,
+  })) {
     await test.step(`The last dot shows the last of the ${name}`, async () => {
       await carousel.dots.last().click();
       await expect(carousel.cells.last()).toHaveClass(/is-selected/);
@@ -33,6 +36,8 @@ test('review cards are all as tall as the longest review', async ({ sitePage }) 
   await homePage.waitForLoad();
 
   const heights = () =>
-    homePage.reviews.cells.evaluateAll((cells) => new Set(cells.map((c) => (c as HTMLElement).offsetHeight)).size);
+    homePage.reviews.cells.evaluateAll(
+      (cells) => new Set(cells.map((c) => (c as HTMLElement).offsetHeight)).size,
+    );
   await expect.poll(heights, 'different card heights').toBe(1);
 });

@@ -53,17 +53,20 @@ Modern, mobile-responsive website for Cross Creeks Dental, a dental practice loc
 ### Installation
 
 1. Clone the repository:
+
 ```sh
 git clone https://github.com/rquellh/cross-creeks-dental.git
 cd cross-creeks-dental
 ```
 
 2. Install dependencies:
+
 ```sh
 npm install
 ```
 
 3. Create environment file:
+
 ```sh
 cp .env.example .env
 ```
@@ -78,17 +81,17 @@ See [.env.example](.env.example) for detailed setup instructions.
 
 All commands are run from the root of the project:
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run fetch-reviews`   | Manually fetch Google reviews                    |
-| `npm run build`           | Build production site to `./dist/` (includes review fetch) |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run check`           | Type check the project                           |
+| Command                   | Action                                                         |
+| :------------------------ | :------------------------------------------------------------- |
+| `npm install`             | Installs dependencies                                          |
+| `npm run dev`             | Starts local dev server at `localhost:4321`                    |
+| `npm run fetch-reviews`   | Manually fetch Google reviews                                  |
+| `npm run build`           | Build production site to `./dist/` (includes review fetch)     |
+| `npm run preview`         | Preview your build locally, before deploying                   |
+| `npm run check`           | Type check the project                                         |
 | `npm run test:e2e`        | Build the site and run the browser tests (needs Google Chrome) |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check`               |
+| `npm run astro -- --help` | Get help using the Astro CLI                                   |
 
 ## Testing
 
@@ -116,6 +119,7 @@ The site is deployed to GitHub Pages at: https://rquellh.github.io/cross-creeks-
 ### GitHub Secrets Required
 
 Add these secrets in your repository settings (Settings > Secrets and variables > Actions):
+
 - `GOOGLE_PLACES_API_KEY`
 - `GOOGLE_PLACE_ID`
 
