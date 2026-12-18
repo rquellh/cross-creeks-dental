@@ -13,6 +13,12 @@ const doctorSchema = doctorsData.map((doctor) => ({
   honorificSuffix: 'DDS',
   jobTitle: doctor.title,
   alumniOf: { '@type': 'CollegeOrUniversity', name: doctor.school },
+  hasCredential: {
+    '@type': 'EducationalOccupationalCredential',
+    credentialCategory: 'license',
+    name: 'Ohio dental license',
+    recognizedBy: { '@type': 'Organization', name: 'Ohio State Dental Board' },
+  },
   worksFor: { '@type': 'Dentist', name: businessInfo.name, url: Astro.site?.toString() },
 }));
 ---
