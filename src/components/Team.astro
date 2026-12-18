@@ -3,7 +3,6 @@ import { Image } from 'astro:assets';
 import teamData from '../data/team.json';
 import doctorsData from '../data/doctors.json';
 import drQuellhorst from '../assets/images/doctors/dr-quellhorst.png';
-import drZaino from '../assets/images/doctors/dr-zaino.png';
 import angela from '../assets/images/team/angela.png';
 import lauren from '../assets/images/team/lauren.png';
 import catherine from '../assets/images/team/catherine.png';
@@ -12,11 +11,9 @@ import tiffany from '../assets/images/team/tiffany.png';
 import rachel from '../assets/images/team/rachel.png';
 import becky from '../assets/images/team/becky.png';
 import nora from '../assets/images/team/nora.png';
-import heidi from '../assets/images/team/heidi.png';
 
 const imageMap: Record<string, any> = {
   '/src/assets/images/doctors/dr-quellhorst.png': drQuellhorst,
-  '/src/assets/images/doctors/dr-zaino.png': drZaino,
   '/src/assets/images/team/angela.png': angela,
   '/src/assets/images/team/lauren.png': lauren,
   '/src/assets/images/team/catherine.png': catherine,
@@ -25,7 +22,6 @@ const imageMap: Record<string, any> = {
   '/src/assets/images/team/rachel.png': rachel,
   '/src/assets/images/team/becky.png': becky,
   '/src/assets/images/team/nora.png': nora,
-  '/src/assets/images/team/heidi.png': heidi,
 };
 
 interface TeamMember {

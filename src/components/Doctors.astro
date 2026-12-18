@@ -2,11 +2,9 @@
 import { Image } from 'astro:assets';
 import doctorsData from '../data/doctors.json';
 import drQuellhorst from '../assets/images/doctors/dr-quellhorst.png';
-import drZaino from '../assets/images/doctors/dr-zaino.png';
 
 const doctorImages: Record<string, any> = {
   '/src/assets/images/doctors/dr-quellhorst.png': drQuellhorst,
-  '/src/assets/images/doctors/dr-zaino.png': drZaino,
 };
 
 interface Doctor {
@@ -22,11 +20,11 @@ const doctors: Doctor[] = doctorsData;
 <section class="py-16">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <h2 class="text-4xl md:text-5xl font-bold text-brand-deep text-center mb-6 font-heading">
-      Our Doctors
+      Our Doctor
     </h2>
 
-    <!-- Doctors Grid -->
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16 max-w-4xl mx-auto">
+    <!-- Doctors (centered, wraps if more are added) -->
+    <div class="flex flex-wrap justify-center gap-12 md:gap-16 max-w-4xl mx-auto">
       {doctors.map((doctor) => (
         <div class="flex flex-col items-center">
           <!-- Doctor photo with circle-face effect -->

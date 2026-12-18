@@ -46,11 +46,5 @@
     "name": "Nora",
     "title": "Insurance Coordinator",
     "image": "/src/assets/images/team/nora.png"
-  },
-  {
-    "id": "heidi",
-    "name": "Heidi",
-    "title": "Scheduling Coordinator",
-    "image": "/src/assets/images/team/heidi.png"
   }
 ]
