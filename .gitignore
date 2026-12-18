@@ -3,6 +3,9 @@ dist/
 # generated types
 .astro/
 
+# browser test reports and traces
+tests/out/
+
 # dependencies
 node_modules/
 

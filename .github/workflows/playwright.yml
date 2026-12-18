@@ -1,0 +1,49 @@
+name: Playwright
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+# A newer push to a pull request replaces the older run.
+concurrency:
+  group: playwright-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  playwright:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Set up Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 20 # the same as deploy.yml
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      # Not `npm run build`: that first fetches Google reviews, which needs a secret key.
+      - name: Build
+        run: npx astro build
+
+      # The browser tests drive Google Chrome. GitHub's machines come with it;
+      # fetch it only if one does not.
+      - name: Find Chrome
+        run: google-chrome --version || npx playwright install chrome
+
+      - name: Run the browser tests
+        run: npm run test:e2e
+
+      - name: Keep the browser test report
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: browser-test-report
+          path: tests/out
+          retention-days: 7

@@ -85,8 +85,24 @@ All commands are run from the root of the project:
 | `npm run fetch-reviews`   | Manually fetch Google reviews                    |
 | `npm run build`           | Build production site to `./dist/` (includes review fetch) |
 | `npm run preview`         | Preview your build locally, before deploying     |
+| `npm run check`           | Type check the project                           |
+| `npm run test:e2e`        | Build the site and run the browser tests (needs Google Chrome) |
 | `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
 | `npm run astro -- --help` | Get help using the Astro CLI                     |
+
+## Testing
+
+Playwright tests in `tests/e2e` open the built site in Google Chrome, at desktop and phone sizes. They never reach other
+sites, so the contact form sends nothing. See [the e2e-testing skill](.claude/skills/e2e-testing/SKILL.md) for how to
+write them.
+
+Every pull request runs these checks, each in its own workflow:
+
+- **[Astro check](.github/workflows/astro-check.yml)**: the types
+- **[Playwright](.github/workflows/playwright.yml)**: the build and the browser tests
+- **[Semgrep](.github/workflows/semgrep.yml)**: security problems and leaked secrets. It does not read scripts inside `.astro` files
+
+Workflows name each GitHub action by its full commit, with the version in a comment; Semgrep fails a plain version tag.
 
 ## Deployment
 

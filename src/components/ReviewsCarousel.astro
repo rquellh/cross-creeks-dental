@@ -17,7 +17,7 @@ const { reviews } = Astro.props;
 ---
 
 <div class="relative -mx-4 sm:-mx-6 lg:-mx-6">
-  <div class="carousel" data-carousel data-equal-heights>
+  <div class="carousel" data-carousel data-testid="reviews-carousel" data-equal-heights>
     {reviews.map((review) => (
       <div class="carousel-cell w-[85%] md:w-[400px] bg-white border border-gray-200 rounded-2xl p-8 mx-3 flex flex-col">
         {/* Star rating */}
