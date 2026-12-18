@@ -1,7 +1,7 @@
+import { telHref } from '../utils/contactLinks';
 // Visible question-and-answer content for the services and insurance pages.
 // Rendered by Faq.astro as plain headings and paragraphs (no FAQPage structured data).
 import businessInfo from './businessInfo.json';
-import { telHref } from '../utils/contactLinks';
 
 export interface FaqLink {
   href: string;
@@ -21,7 +21,10 @@ const formatHours = (times: { open: string; close: string } | null) => {
   if (!times) return 'Closed';
   const toLabel = (hhmm: string) => {
     const [h, m] = hhmm.split(':').map(Number);
-    return new Date(2000, 0, 1, h, m).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+    return new Date(2000, 0, 1, h, m).toLocaleTimeString('en-US', {
+      hour: 'numeric',
+      minute: '2-digit',
+    });
   };
   return `${toLabel(times.open)} - ${toLabel(times.close)}`;
 };
@@ -95,9 +98,7 @@ export const insuranceFaqs: FaqItem[] = [
   },
   {
     question: 'What should I bring to my appointment?',
-    answer: [
-      'Bring your insurance card and a photo ID.',
-    ],
+    answer: ['Bring your insurance card and a photo ID.'],
   },
   {
     question: "What if I don't have dental insurance?",

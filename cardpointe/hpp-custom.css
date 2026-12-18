@@ -3,7 +3,7 @@
    The editor drops everything after the first greater-than sign, so never use child combinators here.
    Tokens mirror src/styles/global.css so the page matches the site. */
 
-@import url("https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&display=swap");
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&display=swap');
 
 :root {
   --ccd-brand-deep: #084d76;
@@ -12,8 +12,9 @@
   --ccd-bg-main: #d9ecf8;
   --ccd-bg-off-white: #fafbfc;
   --ccd-text-dark: #2d3748;
-  --ccd-font-body: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --ccd-font-display: "DM Serif Display", Georgia, serif;
+  --ccd-font-body:
+    ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --ccd-font-display: 'DM Serif Display', Georgia, serif;
 }
 
 /* Page: site linen texture over the light-blue ground */
@@ -38,7 +39,9 @@ body.design__page #mainContainer.wrap {
   padding: 2rem;
   background: #fff;
   border-radius: 0.5rem;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05), 0 10px 30px rgba(8, 77, 118, 0.08);
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.05),
+    0 10px 30px rgba(8, 77, 118, 0.08);
 }
 
 /* Header: logo and title side by side, whichever order the editor puts them in */
@@ -119,7 +122,7 @@ body.design__page .form__row label:not(.checkbox) {
   font-size: 0.875rem;
   font-weight: 600;
 }
-body.design__page .form__row input:not([type="checkbox"]):not([type="radio"]),
+body.design__page .form__row input:not([type='checkbox']):not([type='radio']),
 body.design__page .form__row select {
   box-sizing: border-box;
   display: block;
@@ -134,7 +137,9 @@ body.design__page .form__row select {
   font-family: inherit;
   font-size: 1rem;
   line-height: 1.25;
-  transition: box-shadow 0.15s ease, border-color 0.15s ease;
+  transition:
+    box-shadow 0.15s ease,
+    border-color 0.15s ease;
 }
 body.design__page .form__row input:focus,
 body.design__page .form__row select:focus {
@@ -222,7 +227,9 @@ body.design__page #submitBtn.btn {
   font-weight: 600;
   line-height: 1.5;
   cursor: pointer;
-  transition: background-color 0.2s ease, transform 0.2s ease;
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
 }
 body.design__page #submitBtn.btn:hover {
   background: var(--ccd-brand-medium);
@@ -233,7 +240,9 @@ body.design__page #submitBtn.btn:active {
 }
 body.design__page #submitBtn.btn:focus-visible {
   outline: none;
-  box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--ccd-brand-medium);
+  box-shadow:
+    0 0 0 2px #fff,
+    0 0 0 4px var(--ccd-brand-medium);
 }
 
 /* Small screens */

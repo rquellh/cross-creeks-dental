@@ -38,11 +38,11 @@ Find elements by `data-testid`. If one is missing, add it to the component in `s
 
 Pattern: `{component}` or `{component}-{element}`.
 
-| Part                                            | Test ids                                                                                       |
-| ----------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| Contact form (`ContactForm.astro`)              | `contact-form`, and `-name`, `-email`, `-phone`, `-message`, `-submit`, `-success`, `-error`   |
-| Before/after slider (`BeforeAfterSlider.astro`) | `slider`, `slider-before`, `slider-handle`; the services page has several                      |
-| Carousels                                       | `reviews-carousel` (`ReviewsCarousel.astro`), `services-carousel` (`ServicesCarousel.astro`)   |
+| Part                                            | Test ids                                                                                     |
+| ----------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| Contact form (`ContactForm.astro`)              | `contact-form`, and `-name`, `-email`, `-phone`, `-message`, `-submit`, `-success`, `-error` |
+| Before/after slider (`BeforeAfterSlider.astro`) | `slider`, `slider-before`, `slider-handle`; the services page has several                    |
+| Carousels                                       | `reviews-carousel` (`ReviewsCarousel.astro`), `services-carousel` (`ServicesCarousel.astro`) |
 
 The `data-slider`, `data-carousel` and `data-contact-form` attributes belong to the site's own scripts. Do not use them
 in tests.
@@ -56,12 +56,12 @@ Two exceptions, both inside page objects: the page's `h1` and images, which ever
 
 Page objects hold **locators, and methods of 4+ lines**. Tests call Playwright on the locators directly.
 
-| Page object                  | Part                         | Methods                      |
-| ---------------------------- | ---------------------------- | ---------------------------- |
-| `SitePage`                   | what every page has          | `expectImagesLoaded()`       |
-| `HomePage`, and its `Carousel` | the two carousels          | `waitForLoad()`, `dragLeft()` |
-| `ServicesPage`               | the first before/after slider | `dragTo()`, `expectAt()`    |
-| `ContactPage`                | the contact form             | `fill()`                     |
+| Page object                    | Part                          | Methods                       |
+| ------------------------------ | ----------------------------- | ----------------------------- |
+| `SitePage`                     | what every page has           | `expectImagesLoaded()`        |
+| `HomePage`, and its `Carousel` | the two carousels             | `waitForLoad()`, `dragLeft()` |
+| `ServicesPage`                 | the first before/after slider | `dragTo()`, `expectAt()`      |
+| `ContactPage`                  | the contact form              | `fill()`                      |
 
 - No wrappers for simple actions (`clickSubmit()`), and no `goto()` methods.
 - Keep every locator, used or not: they list the test ids there are.
@@ -77,7 +77,10 @@ Page objects hold **locators, and methods of 4+ lines**. Tests call Playwright o
 5. **One journey per test**
 
 ```typescript
-test('dragging a before/after slider moves the line and uncovers the picture', async ({ sitePage, hasTouch }) => {
+test('dragging a before/after slider moves the line and uncovers the picture', async ({
+  sitePage,
+  hasTouch,
+}) => {
   const servicesPage = new ServicesPage(sitePage);
 
   await test.step('The slider starts in the middle', async () => {
@@ -142,10 +145,10 @@ A new page needs no new test: add it to `URLS`, and `pages.test.ts` covers it.
 
 ## 7. Commands
 
-| Command            | Purpose                                                              |
-| ------------------ | -------------------------------------------------------------------- |
-| `npm run test:e2e` | Build the site and run everything, both screens - **DEFAULT**        |
-| `npm run check`    | Type check, including the tests                                      |
+| Command            | Purpose                                                       |
+| ------------------ | ------------------------------------------------------------- |
+| `npm run test:e2e` | Build the site and run everything, both screens - **DEFAULT** |
+| `npm run check`    | Type check, including the tests                               |
 
 ```bash
 npx playwright test --project=desktop tests/e2e/contact.test.ts

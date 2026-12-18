@@ -34,7 +34,9 @@ test('a message is sent with every field, and the patient is told', async ({ sit
     for (const [field, value] of Object.entries(MESSAGE)) {
       expect(sent[0]).toMatch(new RegExp(`name="${field}"\\s+${value.replace('?', '\\?')}\\s`));
     }
-    expect(sent[0], 'the key that delivers it to the office').toMatch(/name="access_key"\s+[\w-]{36}\s/);
+    expect(sent[0], 'the key that delivers it to the office').toMatch(
+      /name="access_key"\s+[\w-]{36}\s/,
+    );
   });
 
   await test.step('The patient sees that it was sent, and the form is empty', async () => {
@@ -46,10 +48,14 @@ test('a message is sent with every field, and the patient is told', async ({ sit
   });
 });
 
-test('a refused message shows an error, keeps the text, and can be sent again', async ({ sitePage }) => {
+test('a refused message shows an error, keeps the text, and can be sent again', async ({
+  sitePage,
+}) => {
   const contactPage = new ContactPage(sitePage);
   let success = false;
-  await sitePage.route(FORM_SERVICE, (route) => route.fulfill({ headers: CORS, json: { success } }));
+  await sitePage.route(FORM_SERVICE, (route) =>
+    route.fulfill({ headers: CORS, json: { success } }),
+  );
 
   await test.step('The service refuses it', async () => {
     await sitePage.goto(URLS.CONTACT);

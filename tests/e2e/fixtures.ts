@@ -16,7 +16,8 @@ export const test = base.extend<SiteFixtures>({
     const ownOrigin = new URL(baseURL!).origin;
     await context.route(
       (url) => url.protocol.startsWith('http') && url.origin !== ownOrigin,
-      (route) => route.fulfill({ status: 200, headers: { 'access-control-allow-origin': '*' }, body: '' }),
+      (route) =>
+        route.fulfill({ status: 200, headers: { 'access-control-allow-origin': '*' }, body: '' }),
     );
 
     const problems: Array<string> = [];
@@ -31,7 +32,9 @@ export const test = base.extend<SiteFixtures>({
 
     await provide(page);
 
-    const unexpected = problems.filter((problem) => !allowedErrors.some((allowed) => allowed.test(problem)));
+    const unexpected = problems.filter(
+      (problem) => !allowedErrors.some((allowed) => allowed.test(problem)),
+    );
     expect(unexpected, 'The page logged errors').toEqual([]);
   },
 });
