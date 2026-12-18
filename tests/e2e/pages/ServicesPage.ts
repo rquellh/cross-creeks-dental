@@ -1,5 +1,5 @@
 import { expect } from '@playwright/test';
-import type { Locator, Page } from '@playwright/test';
+import type { CDPSession, Locator, Page } from '@playwright/test';
 
 export class ServicesPage {
   readonly page: Page;
@@ -7,6 +7,7 @@ export class ServicesPage {
   readonly slider: Locator;
   readonly before: Locator;
   readonly handle: Locator;
+  #finger: CDPSession | null = null;
 
   constructor(page: Page) {
     this.page = page;
@@ -23,8 +24,9 @@ export class ServicesPage {
     const from = { x: box.x + box.width / 2, y };
     const to = { x: box.x + box.width * share, y };
     if (touch) {
-      // Playwright itself can only tap.
-      const finger = await this.page.context().newCDPSession(this.page);
+      // Playwright itself can only tap. Keep one session for every drag: on Linux, Chrome ignores the touches of a second.
+      this.#finger ??= await this.page.context().newCDPSession(this.page);
+      const finger = this.#finger;
       await finger.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [from] });
       await finger.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [to] });
       await finger.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
