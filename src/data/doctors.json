@@ -2,8 +2,13 @@
   {
     "id": "dr-quellhorst",
     "name": "Melissa Quellhorst, DDS",
+    "shortName": "Dr. Melissa Quellhorst",
     "title": "Dentist & Owner",
-
-    "image": "/src/assets/images/doctors/dr-quellhorst.png"
+    "image": "/src/assets/images/doctors/dr-quellhorst.png",
+    "bio": [
+      "Dr. Melissa Quellhorst is the owner of Cross Creeks Dental and has been caring for patients here since 2014. She earned her dental degree from The Ohio State University and lives right here in Pickerington.",
+      "If you're nervous about seeing the dentist, or it's been a few years, you're not alone. Dr. Melissa will listen, explain your options, and never judge or pressure you."
+    ],
+    "school": "The Ohio State University College of Dentistry"
   }
 ]
