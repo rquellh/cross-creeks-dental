@@ -1,47 +1,15 @@
 ---
-import { Image } from 'astro:assets';
 import doctorsData from '../data/doctors.json';
-import drQuellhorst from '../assets/images/doctors/dr-quellhorst.png';
-
-const doctorImages: Record<string, any> = {
-  '/src/assets/images/doctors/dr-quellhorst.png': drQuellhorst,
-};
-
-interface Doctor {
-  id: string;
-  name: string;
-  title: string;
-  image: string;
-}
-
-const doctors: Doctor[] = doctorsData;
+import Button from './Button.astro';
+import DoctorProfile from './DoctorProfile.astro';
 ---
 
 <section class="py-16">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <h2 class="text-4xl md:text-5xl font-bold text-brand-deep text-center mb-6 font-heading">
-      Our Doctor
-    </h2>
-
-    <!-- Doctors (centered, wraps if more are added) -->
-    <div class="flex flex-wrap justify-center gap-12 md:gap-16 max-w-4xl mx-auto">
-      {doctors.map((doctor) => (
-        <div class="flex flex-col items-center">
-          <!-- Doctor photo with circle-face effect -->
-          <div class="relative inline-block mb-6 mt-[16px] md:mt-[24px]">
-            <div class="absolute bottom-0 left-1/2 -translate-x-1/2 rounded-full bg-bg-main-darker w-52 h-52 md:w-80 md:h-80"></div>
-            <Image
-              src={doctorImages[doctor.image] || doctor.image}
-              alt={doctor.name}
-              class="relative z-10 w-52 h-[248px] md:w-80 md:h-[380px] object-cover object-bottom [border-radius:0_0_104px_104px] md:[border-radius:0_0_160px_160px]"
-            />
-          </div>
-
-          <h3 class="text-2xl font-bold text-brand-deep mb-1 text-center">
-            {doctor.name}
-          </h3>
-        </div>
-      ))}
-    </div>
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+    {doctorsData.map((doctor) => (
+      <DoctorProfile doctor={doctor} heading={`Meet ${doctor.shortName}`}>
+        <Button href="/team/">Meet the whole team</Button>
+      </DoctorProfile>
+    ))}
   </div>
 </section>
