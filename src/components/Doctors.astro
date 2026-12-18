@@ -1,7 +1,20 @@
 ---
+import businessInfo from '../data/businessInfo.json';
 import doctorsData from '../data/doctors.json';
 import Button from './Button.astro';
 import DoctorProfile from './DoctorProfile.astro';
+
+// Tells search engines who the dentists are
+const doctorSchema = doctorsData.map((doctor) => ({
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: doctor.name.replace(', DDS', ''),
+  honorificPrefix: 'Dr.',
+  honorificSuffix: 'DDS',
+  jobTitle: doctor.title,
+  alumniOf: { '@type': 'CollegeOrUniversity', name: doctor.school },
+  worksFor: { '@type': 'Dentist', name: businessInfo.name, url: Astro.site?.toString() },
+}));
 ---
 
 <section class="py-16">
@@ -13,3 +26,5 @@ import DoctorProfile from './DoctorProfile.astro';
     ))}
   </div>
 </section>
+
+<script is:inline type="application/ld+json" set:html={JSON.stringify(doctorSchema)} />

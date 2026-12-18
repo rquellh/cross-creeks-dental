@@ -7,10 +7,9 @@ import drQuellhorst from '../assets/images/doctors/dr-quellhorst.png';
 interface Props {
   doctor: (typeof doctorsData)[number];
   heading: string;
-  showEducation?: boolean;
 }
 
-const { doctor, heading, showEducation = false } = Astro.props;
+const { doctor, heading } = Astro.props;
 
 const images = new Map<string, ImageMetadata>([
   ['/src/assets/images/doctors/dr-quellhorst.png', drQuellhorst],
@@ -33,7 +32,7 @@ if (!image) {
   </div>
 
   <div class="text-center md:text-left">
-    <h2 class:list={['font-bold text-brand-deep mb-3 font-heading', showEducation ? 'text-3xl md:text-4xl' : 'text-4xl md:text-5xl']}>
+    <h2 class="text-4xl md:text-5xl font-bold text-brand-deep mb-3 font-heading">
       {heading}
     </h2>
     <p class="text-lg text-text-dark/70 mb-6">
@@ -42,15 +41,6 @@ if (!image) {
     <div class="space-y-4 text-gray-700 leading-relaxed">
       {doctor.bio.map((paragraph) => <p>{paragraph}</p>)}
     </div>
-    {showEducation && (
-      <div class="mt-6">
-        <h3 class="text-lg font-bold text-brand-deep mb-1">Education</h3>
-        <p class="text-gray-700 leading-relaxed">
-          {doctor.education.school}<br />
-          {doctor.education.degree}, {doctor.education.honors}, {doctor.education.year}
-        </p>
-      </div>
-    )}
     {Astro.slots.has('default') && (
       <div class="mt-8">
         <slot />
