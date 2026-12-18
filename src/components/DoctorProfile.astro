@@ -32,12 +32,9 @@ if (!image) {
   </div>
 
   <div class="text-center md:text-left">
-    <h2 class="text-4xl md:text-5xl font-bold text-brand-deep mb-3 font-heading">
+    <h2 class="text-4xl md:text-5xl font-bold text-brand-deep mb-6 font-heading">
       {heading}
     </h2>
-    <p class="text-lg text-text-dark/70 mb-6">
-      {doctor.name} &middot; {doctor.title}
-    </p>
     <div class="space-y-4 text-gray-700 leading-relaxed">
       {doctor.bio.map((paragraph) => <p>{paragraph}</p>)}
     </div>
