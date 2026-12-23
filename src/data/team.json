@@ -42,6 +42,12 @@
     "image": "/src/assets/images/team/becky.png"
   },
   {
+    "id": "tiffany-efda",
+    "name": "Tiffany",
+    "title": "Expanded Functions Dental Assistant",
+    "image": "/src/assets/images/team/tiffany-efda.png"
+  },
+  {
     "id": "nora",
     "name": "Nora",
     "title": "Insurance Coordinator",
